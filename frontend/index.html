@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Control Authority — Login</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="login-container">
+    <div class="brand">
+      <div class="brand-icon">⚠</div>
+      <h1>Traffic Control Authority</h1>
+      <p class="subtitle">Blind Junction Cross-Traffic Collision Warning</p>
+    </div>
+
+    <!-- Step 1: Email + Password -->
+    <section id="step-login" class="step active">
+      <label class="field">
+        <span>Email ID</span>
+        <input type="email" id="email" placeholder="operator@tca.gov" autocomplete="email" />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </label>
+      <button id="btn-send-otp" class="btn-primary">Send OTP →</button>
+      <p id="login-msg" class="msg"></p>
+    </section>
+
+    <!-- Step 2: OTP -->
+    <section id="step-otp" class="step">
+      <p class="otp-hint">
+        A 6-digit mock OTP has been printed to the
+        <strong>server console</strong>. Enter it below.
+      </p>
+      <div class="otp-inputs">
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+        <input maxlength="1" class="otp-digit" inputmode="numeric" />
+      </div>
+      <button id="btn-verify" class="btn-primary">Verify & Enter →</button>
+      <p id="otp-msg" class="msg"></p>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
