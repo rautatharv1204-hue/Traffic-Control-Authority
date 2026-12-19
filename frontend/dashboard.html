@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Control Authority — Junction Monitor</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">⚠</span>
+      <span>Traffic Control Authority</span>
+    </div>
+    <div class="status">
+      <span id="ws-status" class="badge offline">Disconnected</span>
+      <span id="junction-id" class="badge">Junction: --</span>
+      <span id="client-count" class="badge">Clients: --</span>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <section class="scene-panel">
+      <canvas id="junction-canvas" width="900" height="650"></canvas>
+      <div class="legend">
+        <span><i class="dot north"></i> North</span>
+        <span><i class="dot south"></i> South</span>
+        <span><i class="dot east"></i> East</span>
+        <span><i class="dot west"></i> West</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel">
+        <h2>Collision Warnings</h2>
+        <div id="alert-list" class="alert-list">
+          <p class="empty">Waiting for sensor data...</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live Sensor Feed</h2>
+        <div id="sensor-grid" class="sensor-grid">
+          <div class="sensor-card" data-dir="north">
+            <span class="dir">North</span>
+            <span class="dist">-- m</span>
+            <span class="spd">-- km/h</span>
+          </div>
+          <div class="sensor-card" data-dir="south">
+            <span class="dir">South</span>
+            <span class="dist">-- m</span>
+            <span class="spd">-- km/h</span>
+          </div>
+          <div class="sensor-card" data-dir="east">
+            <span class="dir">East</span>
+            <span class="dist">-- m</span>
+            <span class="spd">-- km/h</span>
+          </div>
+          <div class="sensor-card" data-dir="west">
+            <span class="dir">West</span>
+            <span class="dist">-- m</span>
+            <span class="spd">-- km/h</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="js/vehicle-anim.js"></script>
+  <script src="js/collision-warn.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
